@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bhanuprakash Avadutha – Data Analyst | Hyderabad</title>
+    <meta name="description" content="Portfolio of Bhanuprakash Avadutha. Data Analyst skilled in Python, SQL, Power BI. Automated workflows to save 12+ hours weekly.">
+    
+    <!-- FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <!-- LIBRARIES -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/alpinejs@3.13.3/dist/cdn.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <!-- CONFIG -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        void: '#020617',
+                        glass: 'rgba(255, 255, 255, 0.05)',
+                        'glass-border': 'rgba(255, 255, 255, 0.08)',
+                        neon: '#3b82f6',
+                        accent: '#6366f1',
+                        success: '#10b981'
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #020617; }
+        ::-webkit-scrollbar-thumb { background: #3b82f6; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #6366f1; }
+        
+        /* Glassmorphism Utilities */
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        
+        .glass-card {
+            background: linear-gradient(145deg, rgba(30, 41, 59, 0.4) 0%, rgba(15, 23, 42, 0.6) 100%);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(59, 130, 246, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .glass-card:hover {
+            border-color: rgba(59, 130, 246, 0.5);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px -10px rgba(59, 130, 246, 0.3);
+        }
+
+        /* Chart Canvas Container */
+        .chart-container {
+            position: relative;
+            height: 300px;
+            width: 100%;
+        }
+
+        /* Gradient Text */
+        .text-gradient {
+            background: linear-gradient(135deg, #60a5fa 0%, #a855f7 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+
+<body x-data="{ 
+    mobileMenu: false,
+    darkMode: true,
+    scrolled: false,
+    loaded: false,
+    triggerConfetti() {
+        confetti({
+            particleCount: 150,
+            spread: 70,
+            origin: { y: 0.6 },
+            colors: ['#3b82f6', '#a855f7', '#10b981']
+        });
+    }
+}" 
+x-init="setTimeout(() => loaded = true, 500); window.addEventListener('scroll', () => scrolled = window.scrollY > 50)"
+:class="{ 'dark': darkMode }"
+class="bg-void text-slate-300 antialiased overflow-x-hidden relative selection:bg-neon selection:text-white">
+
+    <!-- PARTICLES BACKGROUND -->
+    <div id="particles-js" class="fixed inset-0 z-0 pointer-events-none opacity-40"></div>
+
+    <!-- NAVIGATION -->
+    <nav class="fixed top-0 w-full z-50 transition-all duration-300" 
+         :class="scrolled ? 'py-2' : 'py-6'">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="glass-panel rounded-full px-6 py-3 flex justify-between items-center">
+                <div class="font-display font-bold text-xl tracking-tighter flex items-center gap-2 text-white">
+                    <span class="w-2 h-8 bg-gradient-to-b from-neon to-accent rounded-full"></span>
+                    BHANU<span class="text-neon">.DATA</span>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex gap-8 text-sm font-medium text-slate-400">
+                    <a href="#about" class="hover:text-neon transition-colors">About</a>
+                    <a href="#skills" class="hover:text-neon transition-colors">Skills</a>
+                    <a href="#experience" class="hover:text-neon transition-colors">Experience</a>
+                    <a href="#projects" class="hover:text-neon transition-colors">Projects</a>
+                </div>
+
+                <div class="flex items-center gap-4">
+                    <a href="#contact" class="hidden md:block px-5 py-2 bg-neon/10 text-neon border border-neon/30 rounded-full text-sm font-semibold hover:bg-neon hover:text-white transition-all duration-300">
+                        Hire Me
+                    </a>
+                    <!-- Mobile Toggle -->
+                    <button @click="mobileMenu = !mobileMenu" class="md:hidden text-white">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MOBILE MENU OVERLAY -->
+    <div x-show="mobileMenu" x-transition class="fixed inset-0 z-40 bg-void/95 backdrop-blur-xl flex items-center justify-center md:hidden">
+        <div class="flex flex-col gap-8 text-center text-xl font-display text-white">
+            <a @click="mobileMenu = false" href="#about">About</a>
+            <a @click="mobileMenu = false" href="#experience">Experience</a>
+            <a @click="mobileMenu = false" href="#projects">Projects</a>
+            <a @click="mobileMenu = false" href="#contact" class="text-neon">Contact</a>
+            <button @click="mobileMenu = false" class="mt-8 text-sm text-slate-500">Close</button>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <main class="relative z-10 pt-32 pb-20 px-4 md:px-6 max-w-7xl mx-auto">
+        
+        <!-- HERO SECTION -->
+        <section id="about" class="min-h-[85vh] flex flex-col md:flex-row items-center justify-between gap-12 mb-20">
+            
+            <!-- Left: Text -->
+            <div class="w-full md:w-1/2 space-y-6" data-aos="fade-right">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-success/30 bg-success/10 text-success text-xs font-semibold tracking-wider uppercase animate-pulse-slow">
+                    <span class="w-2 h-2 rounded-full bg-success"></span>
+                    Ready to Join (Hyderabad/Remote)
+                </div>
+
+                <h1 class="font-display text-5xl md:text-7xl font-bold leading-tight text-white">
+                    I Turn Raw Data <br>
+                    Into <span class="text-gradient">₹Crore Decisions</span>
+                </h1>
+
+                <p class="text-lg text-slate-400 max-w-xl leading-relaxed">
+                    Hi, I'm <strong class="text-white">Bhanuprakash Avadutha</strong>. 
+                    A results-driven Data Analyst skilled in Python, SQL, and Power BI. 
+                    I automated 67 workflows to save <span class="text-white">12 hours weekly</span> and engineered dashboards that boosted conversions by <span class="text-white">13%</span>.
+                </p>
+
+                <div class="flex flex-wrap gap-4 pt-4">
+                    <!-- RESUME BUTTON -->
+                    <a href="https://drive.google.com/file/d/1qjaQfwOFb46oaCkBde-6aIUnbOd0g8wV/view?usp=sharing" target="_blank" @click="triggerConfetti()" class="group relative px-8 py-4 bg-white text-void rounded-full font-bold overflow-hidden transition-all hover:shadow-[0_0_20px_rgba(255,255,255,0.4)] flex items-center gap-2">
+                        <span class="relative z-10 flex items-center gap-2">
+                            View Resume
+                            <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                        </span>
+                    </a>
+                    
+                    <div class="flex gap-3 items-center px-6">
+                        <a href="https://linkedin.com/in/bhanuprakash-avadutha" target="_blank" class="p-3 glass-panel rounded-full text-white hover:text-neon hover:border-neon transition-all hover:-translate-y-1" title="LinkedIn">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                        </a>
+                        <a href="https://github.com/BhanuprakashAvadutha" target="_blank" class="p-3 glass-panel rounded-full text-white hover:text-white hover:border-white transition-all hover:-translate-y-1" title="GitHub">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: Interactive Chart -->
+            <div class="w-full md:w-1/2 relative" data-aos="fade-left">
+                <div class="glass-card rounded-2xl p-6 relative animate-float">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="font-display font-bold text-white">Impact Visualization</h3>
+                        <div class="flex gap-2">
+                            <span class="w-3 h-3 rounded-full bg-red-500"></span>
+                            <span class="w-3 h-3 rounded-full bg-yellow-500"></span>
+                            <span class="w-3 h-3 rounded-full bg-green-500"></span>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="impactChart"></canvas>
+                    </div>
+                    <!-- Floating Stats -->
+                    <div class="absolute -bottom-6 -right-6 glass-panel p-4 rounded-xl shadow-2xl animate-float" style="animation-delay: 1s;">
+                        <div class="text-xs text-slate-400 uppercase tracking-wider">CPA Reduction</div>
+                        <div class="text-2xl font-bold text-success flex items-center gap-1">
+                            -10% <svg class="w-4 h-4 rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- STATS TICKER -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-24 border-y border-white/5 py-8" data-aos="fade-up">
+            <div class="text-center">
+                <div class="text-3xl font-bold text-white font-display">67+</div>
+                <div class="text-sm text-slate-500">Workflows Automated</div>
+            </div>
+            <div class="text-center">
+                <div class="text-3xl font-bold text-neon font-display">12hrs</div>
+                <div class="text-sm text-slate-500">Saved Weekly</div>
+            </div>
+            <div class="text-center">
+                <div class="text-3xl font-bold text-accent font-display">7,000+</div>
+                <div class="text-sm text-slate-500">Records Cleaned</div>
+            </div>
+            <div class="text-center">
+                <div class="text-3xl font-bold text-success font-display">15%</div>
+                <div class="text-sm text-slate-500">Sales Growth</div>
+            </div>
+        </div>
+
+        <!-- SKILLS SECTION -->
+        <section id="skills" class="mb-24">
+            <h2 class="font-display text-4xl font-bold text-white mb-12 text-center" data-aos="fade-up">Tech Arsenal</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                <!-- Coding Skills -->
+                <div class="space-y-6" data-aos="fade-right">
+                    <h3 class="text-xl font-semibold text-neon mb-4 flex items-center gap-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+                        Technical Proficiency
+                    </h3>
+                    
+                    <div x-data="{ width: '0%' }" x-intersect="width = '98%'">
+                        <div class="flex justify-between mb-1"><span class="text-white">SQL Server & Advanced Queries</span><span class="text-neon">98%</span></div>
+                        <div class="h-2 bg-slate-800 rounded-full overflow-hidden"><div class="h-full bg-neon transition-all duration-1000 ease-out" :style="`width: ${width}`"></div></div>
+                    </div>
+                    
+                    <div x-data="{ width: '0%' }" x-intersect="width = '97%'">
+                        <div class="flex justify-between mb-1"><span class="text-white">Power BI & DAX</span><span class="text-yellow-500">97%</span></div>
+                        <div class="h-2 bg-slate-800 rounded-full overflow-hidden"><div class="h-full bg-yellow-500 transition-all duration-1000 ease-out" :style="`width: ${width}`"></div></div>
+                    </div>
+
+                    <div x-data="{ width: '0%' }" x-intersect="width = '90%'">
+                        <div class="flex justify-between mb-1"><span class="text-white">Python (Pandas, NumPy)</span><span class="text-accent">90%</span></div>
+                        <div class="h-2 bg-slate-800 rounded-full overflow-hidden"><div class="h-full bg-accent transition-all duration-1000 ease-out" :style="`width: ${width}`"></div></div>
+                    </div>
+
+                    <div x-data="{ width: '0%' }" x-intersect="width = '95%'">
+                        <div class="flex justify-between mb-1"><span class="text-white">Excel (Power Query) & Automation</span><span class="text-green-500">95%</span></div>
+                        <div class="h-2 bg-slate-800 rounded-full overflow-hidden"><div class="h-full bg-green-500 transition-all duration-1000 ease-out" :style="`width: ${width}`"></div></div>
+                    </div>
+                </div>
+
+                <!-- Tools & Soft Skills -->
+                <div class="grid grid-cols-2 gap-4" data-aos="fade-left">
+                    <div class="glass-card p-6 rounded-xl flex flex-col items-center justify-center text-center gap-3">
+                        <div class="w-12 h-12 bg-purple-500/20 rounded-lg flex items-center justify-center text-purple-500 text-2xl font-bold">Z</div>
+                        <div class="font-bold text-white">Zapier/Make</div>
+                        <div class="text-xs text-slate-400">Workflow Automation</div>
+                    </div>
+                    <div class="glass-card p-6 rounded-xl flex flex-col items-center justify-center text-center gap-3">
+                        <div class="w-12 h-12 bg-blue-500/20 rounded-lg flex items-center justify-center text-blue-500 text-2xl font-bold">G</div>
+                        <div class="font-bold text-white">Google Ads</div>
+                        <div class="text-xs text-slate-400">GTM & Analytics</div>
+                    </div>
+                    <div class="glass-card p-6 rounded-xl flex flex-col items-center justify-center text-center gap-3">
+                        <div class="w-12 h-12 bg-pink-500/20 rounded-lg flex items-center justify-center text-pink-500 text-2xl font-bold">S</div>
+                        <div class="font-bold text-white">Statistics</div>
+                        <div class="text-xs text-slate-400">Data Modeling</div>
+                    </div>
+                    <div class="glass-card p-6 rounded-xl flex flex-col items-center justify-center text-center gap-3">
+                        <div class="w-12 h-12 bg-orange-500/20 rounded-lg flex items-center justify-center text-orange-500 text-2xl font-bold">C</div>
+                        <div class="font-bold text-white">Communication</div>
+                        <div class="text-xs text-slate-400">Collaboration</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- EXPERIENCE SECTION -->
+        <section id="experience" class="mb-24 relative">
+            <h2 class="font-display text-4xl font-bold text-white mb-12 text-center" data-aos="fade-up">Experience Timeline</h2>
+            <div class="absolute left-4 md:left-1/2 top-20 bottom-0 w-0.5 bg-gradient-to-b from-neon to-transparent opacity-30"></div>
+
+            <div class="space-y-12">
+                <!-- Job 1: Pepeleads -->
+                <div class="relative flex flex-col md:flex-row gap-8 items-center" data-aos="fade-up">
+                    <div class="w-full md:w-1/2 md:text-right order-2 md:order-1 px-4">
+                        <h3 class="text-2xl font-bold text-white">Data Automation & Analyst</h3>
+                        <div class="text-neon font-mono mb-2">Pepeleads (PepperAds) • Mar '25 - Aug '25</div>
+                        <ul class="text-slate-400 text-sm mb-4 space-y-2 inline-block text-left md:text-right">
+                            <li>• Engineered <strong class="text-white">67+ workflows</strong> (Make/Zapier), saving 12 hours/week.</li>
+                            <li>• Increased CTR by 9% and Conversions by 13% via Google Ads optimization.</li>
+                            <li>• Reduced report prep time by 35% using Power BI.</li>
+                        </ul>
+                    </div>
+                    <div class="hidden md:block absolute left-1/2 -translate-x-1/2 w-4 h-4 bg-neon rounded-full shadow-[0_0_10px_#3b82f6]"></div>
+                    <div class="w-full md:w-1/2 order-1 md:order-2 px-4">
+                        <div class="glass-card p-6 rounded-xl border-l-4 border-neon">
+                            <div class="text-xs text-slate-500 uppercase tracking-widest mb-1">Impact Award</div>
+                            <div class="text-xl italic text-slate-300">"His automation and dashboard work delivered real impact... a true asset to any team."</div>
+                            <div class="text-right text-xs font-bold text-white mt-2">— CEO, Pepeleads</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Job 2: SaiKet -->
+                <div class="relative flex flex-col md:flex-row gap-8 items-center" data-aos="fade-up">
+                    <div class="w-full md:w-1/2 order-2 md:order-1 px-4">
+                        <div class="glass-card p-6 rounded-xl border-r-4 border-accent text-right md:text-left">
+                            <div class="text-xs text-slate-500 uppercase tracking-widest mb-1">Key Insight</div>
+                            <div class="text-3xl font-bold text-white">26.5% <span class="text-sm font-normal text-slate-400">Churn Rate Identified</span></div>
+                            <div class="text-xs text-slate-400 mt-1">40% linked to month-to-month contracts</div>
+                        </div>
+                    </div>
+                    <div class="hidden md:block absolute left-1/2 -translate-x-1/2 w-4 h-4 bg-accent rounded-full shadow-[0_0_10px_#6366f1]"></div>
+                    <div class="w-full md:w-1/2 order-1 md:order-2 px-4">
+                        <h3 class="text-2xl font-bold text-white">Data Analytics Intern</h3>
+                        <div class="text-accent font-mono mb-2">SaiKet Systems • Apr '24 - Jun '24</div>
+                        <p class="text-slate-400 text-sm mb-4">
+                            Cleaned a telecom dataset of <strong class="text-white">7,043 records</strong> with 100% compliance. Established that electronic checks increased churn by 35%, driving strategic retention decisions.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Job 3: Edunet -->
+                <div class="relative flex flex-col md:flex-row gap-8 items-center" data-aos="fade-up">
+                    <div class="w-full md:w-1/2 md:text-right order-2 md:order-1 px-4">
+                        <h3 class="text-2xl font-bold text-white">Power BI Intern</h3>
+                        <div class="text-success font-mono mb-2">Edunet Foundation • Dec '23 - Feb '24</div>
+                        <p class="text-slate-400 text-sm mb-4">
+                            Designed dashboards illustrating customer patterns. Identified key churn indicators linked to tenure and payment methods, enhancing analytical insights for the organization.
+                        </p>
+                    </div>
+                    <div class="hidden md:block absolute left-1/2 -translate-x-1/2 w-4 h-4 bg-success rounded-full shadow-[0_0_10px_#10b981]"></div>
+                    <div class="w-full md:w-1/2 order-1 md:order-2 px-4"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROJECTS & EDUCATION GRID -->
+        <section id="projects" class="mb-24">
+            <h2 class="font-display text-4xl font-bold text-white mb-12 text-center" data-aos="fade-up">Featured Projects & Education</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Project 1 -->
+                <div class="glass-card rounded-2xl p-6 group cursor-pointer" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="h-40 bg-gradient-to-br from-blue-900 to-slate-900 rounded-xl mb-4 flex items-center justify-center group-hover:scale-[1.02] transition-transform">
+                        <svg class="w-12 h-12 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.384-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2 group-hover:text-neon transition-colors">Healthcare SQL Database</h3>
+                    <p class="text-slate-400 text-sm mb-4 line-clamp-3">Engineered normalized SQL schema mirroring hospital workflows. Executed advanced queries (JOINS, Window Functions) on 80+ realistic records to analyze patient/doctor trends.</p>
+                    <div class="flex gap-2 text-xs font-mono text-neon">
+                        <span>#SQL_Advanced</span><span>#Data_Modeling</span>
+                    </div>
+                </div>
+
+                <!-- Education Card -->
+                <div class="glass-card rounded-2xl p-6 relative overflow-hidden" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="absolute top-0 right-0 p-4 opacity-10"><svg class="w-24 h-24 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M12 3L1 9l11 6 9-4.91V17h2V9M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z"/></svg></div>
+                    <h3 class="text-xl font-bold text-white mb-4">Education</h3>
+                    <div class="mb-4">
+                        <div class="text-white font-semibold">Master of Computer Applications</div>
+                        <div class="text-slate-400 text-sm">SRM PG College (2022 - 2024)</div>
+                        <div class="text-neon text-sm font-bold mt-1">GPA: 6.96 • Top 5% Rank</div>
+                    </div>
+                    <div>
+                        <div class="text-white font-semibold">Distinctions</div>
+                        <div class="text-slate-400 text-sm">SQL & Power BI Modules</div>
+                    </div>
+                </div>
+
+                <!-- Certifications -->
+                <div class="glass-card rounded-2xl p-6" data-aos="zoom-in" data-aos-delay="300">
+                    <h3 class="text-xl font-bold text-white mb-4">Certifications</h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3">
+                            <div class="mt-1 min-w-[20px]"><svg class="w-5 h-5 text-yellow-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg></div>
+                            <div>
+                                <a href="https://drive.google.com/file/d/1yZuyb5CMkwR7Lw9P5e_Y9gf2GFfBmMAp/view" target="_blank" class="text-white text-sm font-semibold hover:text-neon transition-colors underline decoration-dotted">Google Analytics Cert ↗</a>
+                                <div class="text-xs text-slate-500">ID: 166758726</div>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <div class="mt-1 min-w-[20px]"><svg class="w-5 h-5 text-yellow-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg></div>
+                            <div>
+                                <a href="https://drive.google.com/file/d/1yZuyb5CMkwR7Lw9P5e_Y9gf2GFfBmMAp/view" target="_blank" class="text-white text-sm font-semibold hover:text-neon transition-colors underline decoration-dotted">SQL (Advanced) ↗</a>
+                                <div class="text-xs text-slate-500">HackerRank • ID: C8CF1DDA8886</div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- DIRECT CONNECT CONTACT SECTION -->
+        <section id="contact" class="max-w-4xl mx-auto text-center pb-10" data-aos="fade-up">
+            <h2 class="font-display text-4xl font-bold text-white mb-6">Let's Talk Data</h2>
+            <p class="text-slate-400 mb-10 text-lg">Ready to optimize your metrics? Connect with me directly.</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-2xl mx-auto">
+                <!-- CALL BUTTON -->
+                <a href="tel:+917036121131" class="group glass-panel p-8 rounded-2xl flex flex-col items-center justify-center hover:bg-neon/10 transition-all duration-300 border-t-2 border-transparent hover:border-neon hover:scale-[1.02]">
+                    <div class="w-16 h-16 rounded-full bg-slate-800 flex items-center justify-center mb-4 group-hover:bg-neon text-white transition-colors">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white">Call Now</h3>
+                    <p class="text-slate-400 mt-1">+91 7036121131</p>
+                </a>
+
+                <!-- EMAIL BUTTON -->
+                <a href="mailto:avaduthabhanuprakash1@gmail.com" class="group glass-panel p-8 rounded-2xl flex flex-col items-center justify-center hover:bg-accent/10 transition-all duration-300 border-t-2 border-transparent hover:border-accent hover:scale-[1.02]">
+                    <div class="w-16 h-16 rounded-full bg-slate-800 flex items-center justify-center mb-4 group-hover:bg-accent text-white transition-colors">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white">Send Email</h3>
+                    <p class="text-slate-400 mt-1">avaduthabhanuprakash1@gmail.com</p>
+                </a>
+            </div>
+            
+            <div class="mt-12 text-slate-500 text-sm">
+                &copy; 2025 Bhanuprakash Avadutha. Crafted in Bharat with Data Magic ⚡
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FLOATING BADGE -->
+    <div class="fixed bottom-6 right-6 z-50 animate-float">
+        <div class="px-4 py-2 glass-panel rounded-full flex items-center gap-2 shadow-lg border-t border-white/10">
+            <span class="relative flex h-3 w-3">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-success opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-3 w-3 bg-success"></span>
+            </span>
+            <span class="text-xs font-bold text-white">Open to Work</span>
+        </div>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            once: true,
+            offset: 50
+        });
+
+        // Initialize Particles
+        particlesJS("particles-js", {
+            "particles": {
+                "number": { "value": 60, "density": { "enable": true, "value_area": 800 } },
+                "color": { "value": "#3b82f6" },
+                "shape": { "type": "circle" },
+                "opacity": { "value": 0.5, "random": true },
+                "size": { "value": 3, "random": true },
+                "line_linked": { "enable": true, "distance": 150, "color": "#3b82f6", "opacity": 0.2, "width": 1 },
+                "move": { "enable": true, "speed": 2 }
+            },
+            "interactivity": {
+                "detect_on": "canvas",
+                "events": { "onhover": { "enable": true, "mode": "grab" } },
+                "modes": { "grab": { "distance": 140, "line_linked": { "opacity": 1 } } }
+            },
+            "retina_detect": true
+        });
+
+        // Initialize Chart.js (Optimized for Pepeleads Data)
+        const ctx = document.getElementById('impactChart').getContext('2d');
+        const gradient = ctx.createLinearGradient(0, 0, 0, 300);
+        gradient.addColorStop(0, 'rgba(59, 130, 246, 0.5)'); 
+        gradient.addColorStop(1, 'rgba(59, 130, 246, 0)');
+
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ['Start', 'Phase 1', 'Phase 2', 'Optimization', 'Automation', 'Current'],
+                datasets: [{
+                    label: 'Workflow Efficiency',
+                    data: [20, 35, 50, 65, 85, 99],
+                    borderColor: '#3b82f6',
+                    backgroundColor: gradient,
+                    borderWidth: 3,
+                    pointBackgroundColor: '#ffffff',
+                    pointBorderColor: '#3b82f6',
+                    fill: true,
+                    tension: 0.4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        backgroundColor: 'rgba(15, 23, 42, 0.9)',
+                        titleColor: '#fff',
+                        bodyColor: '#cbd5e1',
+                        borderColor: 'rgba(59, 130, 246, 0.3)',
+                        borderWidth: 1,
+                        padding: 10
+                    }
+                },
+                scales: {
+                    y: {
+                        grid: { color: 'rgba(255, 255, 255, 0.05)' },
+                        ticks: { color: '#94a3b8', callback: function(value) { return value + '%' } }
+                    },
+                    x: {
+                        grid: { display: false },
+                        ticks: { color: '#94a3b8' }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
